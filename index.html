@@ -2,11 +2,53 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#12101f" />
+    <meta name="description" content="Slide the tiles, join the pairs, and make 2048. Free, with no ads and no account." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>2048</title>
   </head>
   <body>
-    <pre id="board"></pre>
+    <main class="cabinet">
+      <header class="cabinet-header">
+        <h1 class="cabinet-title">2048</h1>
+        <dl class="cabinet-scores">
+          <div>
+            <dt>Score</dt>
+            <dd id="score">0</dd>
+          </div>
+          <div>
+            <dt>Best</dt>
+            <dd id="best">0</dd>
+          </div>
+        </dl>
+      </header>
+
+      <div class="cabinet-status">
+        <p id="message" role="status"></p>
+        <button id="new-game" class="cabinet-button" type="button">New game</button>
+      </div>
+
+      <div class="playfield">
+        <div class="cabinet-panel">
+          <div id="board" class="board" role="img"></div>
+        </div>
+        <p class="hint hint-touch">Swipe to slide the tiles</p>
+        <p class="hint hint-keys">Slide the tiles with the arrow keys</p>
+      </div>
+    </main>
+
+    <dialog id="confirm" class="cabinet-dialog" aria-labelledby="confirm-title">
+      <form method="dialog">
+        <h2 id="confirm-title">Start over?</h2>
+        <p>This game will be lost.</p>
+        <div class="cabinet-dialog-buttons">
+          <button class="cabinet-button" value="keep" autofocus>Keep playing</button>
+          <button class="cabinet-button cabinet-button-quiet" value="new">New game</button>
+        </div>
+      </form>
+    </dialog>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

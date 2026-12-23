@@ -1,0 +1,172 @@
+/*
+ * The shared cabinet (ADR-0002): the frame, type, and controls that make the
+ * games look like machines in the same arcade. Nothing in this file is about 2048.
+ * The next game starts from a copy of it.
+ */
+
+@import "@fontsource/jersey-10/latin-400.css";
+
+:root {
+  --ground: #12101f;
+  --panel: #221e3d;
+  --well: #161328;
+  --text: #f4f1ff;
+  --text-quiet: #aaa4d6;
+  --gold: #ffd75e;
+  --action: #e23d6d;
+  --action-edge: #7d1637;
+  --quiet: #3a3566;
+  --quiet-edge: #0a0814;
+
+  --cabinet-width: 350px;
+  --font: "Jersey 10", ui-monospace, monospace;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overscroll-behavior: none; /* a downward swipe must not refresh the page */
+}
+
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 24px;
+  line-height: 1;
+}
+
+h1,
+h2,
+p,
+dl,
+dd {
+  margin: 0;
+  font-weight: 400;
+}
+
+.cabinet {
+  min-height: 100dvh;
+  width: calc(var(--cabinet-width) + 40px);
+  margin: 0 auto;
+  padding: max(32px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cabinet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.cabinet-title {
+  color: var(--gold);
+  font-size: clamp(68px, 22.5vw, 88px);
+  line-height: 0.75;
+}
+
+.cabinet-scores {
+  display: flex;
+  gap: clamp(12px, 5vw, 20px);
+  text-align: right;
+}
+
+.cabinet-scores dt {
+  color: var(--text-quiet);
+  font-size: 20px;
+  text-transform: uppercase;
+}
+
+.cabinet-scores dd {
+  margin-top: 4px;
+  font-size: clamp(27px, 8.7vw, 34px);
+  line-height: 0.9;
+}
+
+/* Six digits or more: smaller type, so the scores stay clear of the title. */
+.cabinet-scores.is-long dd {
+  font-size: clamp(22px, 7vw, 34px);
+}
+
+.cabinet-status {
+  min-height: 52px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 26px;
+  white-space: pre-line;
+}
+
+.cabinet-button {
+  min-width: 128px;
+  height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--action);
+  color: #fff;
+  font: inherit;
+  font-size: 26px;
+  white-space: nowrap;
+  box-shadow: 0 4px 0 var(--action-edge);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.cabinet-button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--action-edge);
+}
+
+.cabinet-button-quiet {
+  background: var(--quiet);
+  --action-edge: var(--quiet-edge);
+}
+
+.cabinet-button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.cabinet-panel {
+  padding: 10px;
+  border-radius: 18px;
+  background: var(--panel);
+}
+
+.cabinet-dialog {
+  width: min(330px, calc(100vw - 40px));
+  padding: 24px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--panel);
+  color: var(--text);
+}
+
+.cabinet-dialog::backdrop {
+  background: rgb(10 8 20 / 0.75);
+}
+
+.cabinet-dialog h2 {
+  color: var(--gold);
+  font-size: 40px;
+}
+
+.cabinet-dialog p {
+  margin: 8px 0 24px;
+}
+
+.cabinet-dialog-buttons {
+  display: grid;
+  gap: 16px;
+}

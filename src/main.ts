@@ -1,36 +1,55 @@
-// Temporary: a plain text board for trying the rules engine with the arrow keys.
-// The real display replaces this file.
+import "./cabinet.css";
+import "./style.css";
+import { BoardView } from "./board";
+import { Game } from "./game";
+import { listenForMoves } from "./input";
+import { deviceStore } from "./storage";
 
-import { canMove, hasWon, move, newGame, spawn, tileAt, type Direction } from "./rules";
-import { SeededRandom } from "./random";
+const find = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 
-const KEYS: Record<string, Direction> = {
-  ArrowUp: "up",
-  ArrowDown: "down",
-  ArrowLeft: "left",
-  ArrowRight: "right",
-};
+const newSeed = () => crypto.getRandomValues(new Uint32Array(1))[0];
+const game = new Game(deviceStore, newSeed);
+const board = new BoardView(find("#board"));
+const confirmDialog = find<HTMLDialogElement>("#confirm");
 
-const random = new SeededRandom(Date.now());
-const board = document.querySelector<HTMLPreElement>("#board")!;
-let state = newGame(random.next);
-
-function draw(): void {
-  const rows = [0, 1, 2, 3].map((row) =>
-    [0, 1, 2, 3].map((column) => String(tileAt(state, row, column) || ".").padStart(6)).join(""),
-  );
-  const status = !canMove(state) ? "Game over" : hasWon(state) ? "You reached 2048! Keep going." : "";
-  board.textContent = [`Score ${state.score}`, "", ...rows, "", status].join("\n");
+function message(): string {
+  if (game.isOver) return game.isWon ? "Game over, and\nyou made 2048!" : "Game over.\nNo moves left.";
+  return game.isWon ? "You made 2048!\nKeep going." : "Join the tiles\nto make 2048.";
 }
 
-window.addEventListener("keydown", (event) => {
-  const direction = KEYS[event.key];
-  if (!direction) return;
-  event.preventDefault();
-  const moved = move(state, direction);
-  if (moved === state) return;
-  state = spawn(moved, random.next);
-  draw();
+function updateCabinet(): void {
+  find("#score").textContent = game.state.score.toLocaleString("en-US");
+  find("#best").textContent = game.best.toLocaleString("en-US");
+  find(".cabinet-scores").classList.toggle("is-long", game.best >= 100_000);
+  // Only write when it changes, so a screen reader doesn't repeat it every turn.
+  const text = message();
+  if (find("#message").textContent !== text) find("#message").textContent = text;
+  board.isOver = game.isOver;
+}
+
+function startOver(): void {
+  game.startOver();
+  board.show(game.state);
+  updateCabinet();
+}
+
+listenForMoves(find(".cabinet"), (direction) => {
+  const turn = game.play(direction);
+  if (!turn) return;
+  board.play(turn, game.state);
+  updateCabinet();
 });
 
-draw();
+find("#new-game").addEventListener("click", () => {
+  // Ask first only when there's something to lose.
+  if (game.isOver || game.state.score === 0) return startOver();
+  confirmDialog.returnValue = "";
+  confirmDialog.showModal();
+});
+
+confirmDialog.addEventListener("close", () => {
+  if (confirmDialog.returnValue === "new") startOver();
+});
+
+board.show(game.state);
+updateCabinet();

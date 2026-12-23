@@ -6,4 +6,4 @@ A free web version of the sliding tile puzzle, for phones and desktops, with a s
 - Decisions: [docs/adr](docs/adr)
 - Commands: [docs/ops/common-commands.md](docs/ops/common-commands.md)
 
-TypeScript, Vite, and Vitest.
+TypeScript, Vite, and Vitest. The font is [Jersey 10](https://fonts.google.com/specimen/Jersey+10), used under the SIL Open Font License.
