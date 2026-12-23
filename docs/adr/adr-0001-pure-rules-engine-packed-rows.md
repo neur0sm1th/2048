@@ -1,6 +1,6 @@
 # ADR-0001: A pure rules engine with the board packed into four rows
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-23
 - **Related:** PRD-0001 2048
 
