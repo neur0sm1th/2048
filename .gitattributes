@@ -1,0 +1,7 @@
+# Use Linux line endings (LF) in the repo and on every computer, Windows included.
+# This overrides Git's own autocrlf setting.
+* text=auto eol=lf
+
+# Windows batch files only work reliably with Windows endings.
+*.bat text eol=crlf
+*.cmd text eol=crlf
