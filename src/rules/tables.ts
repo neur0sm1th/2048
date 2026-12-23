@@ -1,4 +1,5 @@
-// Move tables for the rules engine (ADR-0001). Only src/rules uses this file.
+// Move tables for the rules engine (ADR-0001). Only src/rules and the solver, which
+// needs the speed (ADR-0003), use this file.
 //
 // A row is 16 bits, 4 per tile, with the leftmost tile in the highest bits, so a
 // row reads left to right in hex: 0x1230 is a 2, a 4, an 8, and an empty cell.
