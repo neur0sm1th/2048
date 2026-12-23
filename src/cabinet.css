@@ -72,7 +72,7 @@ dd {
 
 .cabinet-title {
   color: var(--gold);
-  font-size: clamp(52px, 17vw, 66px);
+  font-size: clamp(48px, 15.5vw, 66px);
   font-weight: 700;
   line-height: 0.8;
 }

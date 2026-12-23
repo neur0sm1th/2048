@@ -26,15 +26,27 @@
 
       <div class="cabinet-status">
         <p id="message" role="status"></p>
-        <button id="new-game" class="cabinet-button" type="button">New game</button>
+        <button id="main-button" class="cabinet-button" type="button">New game</button>
       </div>
 
-      <div class="playfield">
-        <div class="cabinet-panel">
-          <div id="board" class="board" role="img"></div>
+      <div class="cabinet-panel playfield">
+        <div id="board" class="board" role="img"></div>
+      </div>
+
+      <div class="controls">
+        <div id="play-controls" class="control-row">
+          <button id="hint" class="cabinet-button cabinet-button-quiet" type="button" aria-keyshortcuts="H">Hint</button>
+          <button id="watch" class="cabinet-button cabinet-button-quiet" type="button">Watch</button>
         </div>
-        <p class="hint hint-touch">Swipe to slide the tiles</p>
-        <p class="hint hint-keys">Slide the tiles with the arrow keys</p>
+        <fieldset id="speed-controls" class="control-row" hidden>
+          <legend class="visually-hidden">Speed</legend>
+          <label><input type="radio" name="speed" value="slow" /><span>Slow</span></label>
+          <label><input type="radio" name="speed" value="medium" checked /><span>Medium</span></label>
+          <label><input type="radio" name="speed" value="fast" /><span>Fast</span></label>
+        </fieldset>
+        <div id="again-controls" class="control-row" hidden>
+          <button id="watch-again" class="cabinet-button cabinet-button-quiet" type="button">Watch another</button>
+        </div>
       </div>
     </main>
 

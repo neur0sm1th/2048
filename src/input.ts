@@ -1,4 +1,4 @@
-// Turns key presses and swipes into moves.
+// Turns key presses and swipes into moves, and H into a hint.
 
 import type { Direction } from "./rules";
 
@@ -27,10 +27,18 @@ export function swipeDirection(dx: number, dy: number): Direction | null {
   return dy > 0 ? "down" : "up";
 }
 
-export function listenForMoves(surface: HTMLElement, onMove: (direction: Direction) => void): void {
+export interface InputHandlers {
+  onMove(direction: Direction): void;
+  onHint(): void;
+}
+
+export function listenForInput(surface: HTMLElement, { onMove, onHint }: InputHandlers): void {
   window.addEventListener("keydown", (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     if (document.querySelector("dialog[open]")) return;
+    // The speed buttons use the arrow keys themselves.
+    if (event.target instanceof HTMLInputElement) return;
+    if (event.code === "KeyH" && !event.repeat) return onHint();
     const direction = KEYS[event.code];
     if (!direction) return;
     event.preventDefault();
@@ -41,7 +49,7 @@ export function listenForMoves(surface: HTMLElement, onMove: (direction: Directi
   let start: { id: number; x: number; y: number } | null = null;
 
   surface.addEventListener("pointerdown", (event) => {
-    const onButton = (event.target as Element).closest("button") !== null;
+    const onButton = (event.target as Element).closest("button, label") !== null;
     // A second finger means a pinch, not a swipe.
     start = event.isPrimary && !onButton ? { id: event.pointerId, x: event.clientX, y: event.clientY } : null;
   });

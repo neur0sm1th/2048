@@ -6,6 +6,7 @@ import {
   emptyCells,
   fromTiles,
   hasWon,
+  largestTile,
   move,
   newGame,
   placeTile,
@@ -155,6 +156,10 @@ describe("new tiles", () => {
 });
 
 describe("winning and losing", () => {
+  it("finds the largest tile", () => {
+    expect(largestTile(fromTiles([[2, 4, 0, 0], E, [0, 512, 8, 0], E]))).toBe(512);
+  });
+
   it("wins at 2048 and stays won with larger tiles", () => {
     expect(hasWon(fromTiles([[1024, 1024, 0, 0], E, E, E]))).toBe(false);
     expect(hasWon(fromTiles([E, E, [0, 0, 2048, 0], E]))).toBe(true);

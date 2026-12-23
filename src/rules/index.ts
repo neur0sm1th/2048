@@ -100,6 +100,11 @@ export function hasWon(state: GameState): boolean {
   return state.rows.some((row) => [0, 1, 2, 3].some((column) => powerAt(row, column) >= WINNING_POWER));
 }
 
+/** The largest number on the board. */
+export function largestTile(state: GameState): number {
+  return 2 ** Math.max(...state.rows.flatMap((row) => [0, 1, 2, 3].map((column) => powerAt(row, column))));
+}
+
 /** The number on a tile, or 0 for an empty cell. */
 export function tileAt(state: GameState, row: number, column: number): number {
   checkCell(row, column);
