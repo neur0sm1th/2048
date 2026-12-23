@@ -15,6 +15,6 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@fontsource/jersey-10": "^5.3.1"
+    "@fontsource/oxanium": "^5.3.1"
   }
 }

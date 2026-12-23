@@ -14,10 +14,11 @@ The next game on the roadmap is also a grid game with a score, so the two should
 
 ## Design
 
-- **The cabinet has:** the color tokens, the Jersey 10 pixel font, the gold title, score and best score, a short status area with one main button beside it, panels, and the confirmation dialog.
+- **The cabinet has:** the color tokens, the Oxanium font, the gold title, score and best score, a short status area with one main button beside it, panels, and the confirmation dialog.
 - **The playfield has:** the pieces and their colors, the board's size, touch controls, and animation. For 2048, that is `src/style.css` and `src/board.ts`.
 - **One lighting rule for pieces:** light along the top edge and dark along the bottom, with square shapes. Round pieces were tried first, but falling blocks have to join into one solid shape.
-- **The font is served with the game,** from the `@fontsource/jersey-10` package. Loading it from Google would send every player's address to a third party.
+- **Smooth lettering, not pixels:** Oxanium keeps squared, arcade shapes but has smooth edges. A pixel font, Jersey 10, was tried first and was hard to read.
+- **The font is served with the game,** from the `@fontsource/oxanium` package. Loading it from Google would send every player's address to a third party.
 
 ## Consequences
 
