@@ -1,6 +1,6 @@
 # ADR-0002: A shared cabinet look, copied between games instead of a library
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-23
 - **Related:** PRD-0001 2048, ADR-0001, [2048 style options](https://claude.ai/artifact/9oHzFnNro54pANP3Kd8Nvr)
 

@@ -1,0 +1,4 @@
+# Built files have a hash of their contents in their names, so a browser can keep
+# them for good. A new version always gets a new name.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

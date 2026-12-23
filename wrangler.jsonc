@@ -1,0 +1,10 @@
+// 2048: static files only (PRD-0001). There is no Worker code: Cloudflare serves
+// the built files in dist/ directly, and every game runs in the player's browser.
+{
+  "name": "game-2048",
+  "compatibility_date": "2026-12-21",
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [{ "pattern": "2048.99credits.games", "custom_domain": true }]
+}
